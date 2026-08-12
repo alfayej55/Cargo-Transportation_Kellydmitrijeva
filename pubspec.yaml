@@ -39,7 +39,6 @@ dependencies:
 
   # UI Helpers
   shimmer: ^3.0.0
-  flutter_screenutil: ^5.9.3
   cupertino_icons: ^1.0.8
 
 dev_dependencies:

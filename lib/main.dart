@@ -2,7 +2,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:clean_architecture_template/l10n/app_localizations.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'core/di/injection_container.dart';
 import 'core/l10n/locale_cubit.dart';
@@ -46,32 +45,28 @@ class _FarmManagerAppState extends State<FarmManagerApp> {
 
   @override
   Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: const Size(390, 844),
-      minTextAdapt: true,
-      builder: (_, __) => MultiBlocProvider(
-        providers: [
-          BlocProvider<AuthCubit>.value(value: _authCubit),
-          BlocProvider<LocaleCubit>.value(value: sl<LocaleCubit>()),
-        ],
-        child: BlocBuilder<LocaleCubit, Locale>(
-          builder: (context, locale) {
-            return MaterialApp.router(
-              title: 'Farm Manager',
-              theme: AppTheme.light,
-              routerConfig: _router,
-              debugShowCheckedModeBanner: false,
-              locale: locale,
-              supportedLocales: AppLocalizations.supportedLocales,
-              localizationsDelegates: const [
-                AppLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-            );
-          },
-        ),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<AuthCubit>.value(value: _authCubit),
+        BlocProvider<LocaleCubit>.value(value: sl<LocaleCubit>()),
+      ],
+      child: BlocBuilder<LocaleCubit, Locale>(
+        builder: (context, locale) {
+          return MaterialApp.router(
+            title: 'Farm Manager',
+            theme: AppTheme.light,
+            routerConfig: _router,
+            debugShowCheckedModeBanner: false,
+            locale: locale,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+          );
+        },
       ),
     );
   }
